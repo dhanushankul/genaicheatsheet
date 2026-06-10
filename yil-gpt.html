@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YIL-GPT — GenAI & RAG Project Cheat Sheet</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    :root {
+      --bg-primary: #f5f7fa;
+      --bg-card: linear-gradient(135deg, rgba(15, 22, 36, 0.95), rgba(11, 18, 32, 0.98));
+      --border: rgba(15, 23, 42, 0.08);
+
+      --text-primary: #0f172a;
+      --text-secondary: #4b5563;
+      --text-muted: #9ca3af;
+
+      --accent-blue: #1d4ed8;
+      --accent-purple: #6d28d9;
+      --accent-green: #059669;
+      --accent-cyan: #0891b2;
+
+      --badge-bg: rgba(29, 78, 216, 0.06);
+      --badge-border: rgba(29, 78, 216, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #4b3f72 0%, #1b1f39 100%);
+      color: var(--text-primary);
+      padding: 24px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      padding: 40px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Header */
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-left {
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .goal {
+      background: rgba(29, 78, 216, 0.05);
+      border-left: 4px solid var(--accent-blue);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .goal strong {
+      color: var(--accent-blue);
+    }
+
+    .tag-box {
+      min-width: 260px;
+      background: #f9fafb;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .tag-box h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: var(--accent-cyan);
+    }
+
+    .tag-box-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      margin: 3px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--accent-blue);
+    }
+
+    .badge.green {
+      background: rgba(5, 150, 105, 0.08);
+      border-color: rgba(5, 150, 105, 0.25);
+      color: var(--accent-green);
+    }
+
+    .badge.purple {
+      background: rgba(109, 40, 217, 0.08);
+      border-color: rgba(109, 40, 217, 0.25);
+      color: var(--accent-purple);
+    }
+
+    .metrics {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .metrics strong {
+      color: var(--accent-green);
+    }
+
+    /* Grid & Cards */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 20px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 20px 20px 18px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .card-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 600;
+    }
+
+    .list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .list li {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .list li:last-child {
+      border-bottom: none;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .list strong {
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 600;
+    }
+
+    .pill.alt {
+      background: #ecfeff;
+      color: #0369a1;
+    }
+
+    .code-span {
+      font-family: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      background: #f3f4f6;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    /* Footer */
+
+    .footer {
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+      padding-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+
+      .container {
+        padding: 24px;
+      }
+
+      .header {
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-left">
+        <h1>YIL-GPT — GenAI & RAG Cheat Sheet</h1>
+        <div class="subtitle">
+          Domain-specific LLM + Retrieval Augmented Generation for Industrial DCS Manuals
+        </div>
+        <div class="goal">
+          <strong>Interview Focus:</strong> Use this sheet to walk through your end-to-end design:
+          chunking, embeddings, RAG pipeline, vector DB, hallucination control, latency, and reliability.
+        </div>
+      </div>
+
+      <div class="tag-box">
+        <h3>Project Snapshot</h3>
+        <div class="tag-box-subtitle">Key context for YIL-GPT</div>
+        <div>
+          <span class="badge purple">GenAI & RAG</span>
+          <span class="badge">DCS Manuals</span>
+          <span class="badge">P&IDs</span>
+          <span class="badge">SOPs</span>
+          <span class="badge">Alarm Logs</span>
+          <span class="badge green">Prod-like Setup</span>
+        </div>
+        <div class="metrics">
+          • Indexed <strong>10,000+ domain documents</strong> for contextual Q&A<br />
+          • Reduced engineer search time by <strong>~40%</strong>, improving MTTR & plant uptime during critical faults
+        </div>
+      </div>
+    </div>
+
+    <!-- A. CHUNKING STRATEGY -->
+    <div class="grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>A. Chunking Strategy</h2>
+          <div class="card-label">Context Windows & Granularity</div>
+        </div>
+        <ul class="list">
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Objective:</strong> Preserve engineering context from manuals & P&IDs while fitting into
+              the LLM’s context window for RAG.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Chunk Type:</strong> <span class="pill">Hybrid: semantic + structural</span><br />
+              • Manual sections: headings, subheadings, procedure steps, warning blocks<br />
+              • Logs: time-window chunks (e.g., 5–15 minutes) aligned to fault events
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Chunk Size:</strong> ~300–800 tokens (tuned to balance recall vs noise)<br />
+              • Smaller chunks → precise retrieval<br />
+              • Overlapping windows (~10–20%) to avoid cutting mid-procedure
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Metadata-rich chunks:</strong> each chunk stores:
+              <span class="code-span">{system, unit, tag, document_type, section_title, revision}</span>
+              to enable filtered retrieval (e.g., by plant unit or tag ID).
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Interview hook:</strong>
+              “I designed chunking so that a single retrieval unit maps to a usable troubleshooting step or SOP section.”
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- B. EMBEDDINGS -->
+      <div class="card">
+        <div class="card-header">
+          <h2>B. Embedding Strategy</h2>
+          <div class="card-label">Semantic Representation</div>
+        </div>
+        <ul class="list">
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Goal:</strong> capture domain-specific vocabulary (DCS tags, alarms, equipment codes)
+              so similar issues cluster together in vector space.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Model Choice:</strong> start with a strong general embedding model, then
+              <span class="pill alt">domain-adapt via fine-tuning</span> on manuals, SOPs and alarm descriptions.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Separate spaces:</strong><br />
+              • <span class="code-span">doc_embedding</span> for documents/chunks<br />
+              • <span class="code-span">query_embedding</span> for user questions<br />
+              This allows query-specific fine-tuning and instruction prompts.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Hard negatives:</strong> for contrastive training, use alarm events from similar
+              systems but different root causes to sharpen semantic separation.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Interview hook:</strong> “I tuned embeddings to understand that
+              <em>‘high-pressure trip at reactor R-101’</em> is closer to similar trips than generic alarm text.”
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- C. COMPLEX DATA RETRIEVAL & D. VECTOR DB -->
+    <div class="grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>C. Complex Data Retrieval</h2>
+          <div class="card-label">RAG Query Pipeline</div>
+        </div>
+        <ul class="list">
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Multi-stage retrieval:</strong><br />
+              1️⃣ Lexical filter (system, unit, tag, time window)<br />
+              2️⃣ Vector similarity search (top-k chunks)<br />
+              3️⃣ Reranking at LLM level for relevance & diversity
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Query rewriting:</strong> convert natural language into
+              structured filters + enriched query (e.g., infer unit from tag prefix).
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Combining sources:</strong> manuals + SOPs + alarm logs:<br />
+              • manuals/SOPs → <em>how to fix</em><br />
+              • logs → <em>what actually happened</em><br />
+              LLM sees both to propose verified troubleshooting steps.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Context template:</strong> each prompt includes<br />
+              • problem summary, top-k chunks, system metadata<br />
+              • instructions to cite source docs in the answer.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>D. Vector Database Design</h2>
+          <div class="card-label">Indexing & Filtering</div>
+        </div>
+        <ul class="list">
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Index structure:</strong> HNSW / IVF-Flat (ANN) for low-latency similarity search
+              over 10k+ chunks with room to scale.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Metadata filters:</strong><br />
+              <span class="code-span">{plant, unit, equipment_id, tag, doc_type, revision, language}</span><br />
+              used for WHERE-like filtering before similarity search.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Collections / namespaces:</strong><br />
+              • configuration docs<br />
+              • operational SOPs<br />
+              • incident/alarms<br />
+              for faster and more relevant domain-segmented search.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Update strategy:</strong> append-only for logs, scheduled re-index for updated
+              manuals/SOPs (new revisions).
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Interview hook:</strong> “I designed the vector DB so we can filter by unit/tag first,
+              then run ANN over a small, highly relevant subset.”
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- E. HALLUCINATIONS & F. LATENCY -->
+    <div class="grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>E. Hallucination Control</h2>
+          <div class="card-label">Trustworthy Answers</div>
+        </div>
+        <ul class="list">
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Source-grounded prompting:</strong> LLM is instructed to answer
+              <em>only</em> from retrieved context and explicitly say <em>“Not enough information”</em>
+              when confidence is low.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Citation requirement:</strong> every troubleshooting step must cite the
+              originating document/section (e.g., SOP section ID, manual page).
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Answer filters:</strong><br />
+              • reject answers that reference non-existent tags/equipment<br />
+              • simple rules (e.g., never suggest bypassing safety interlocks)
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Retrieval quality monitoring:</strong> sample queries where engineers disagreed,
+              inspect retrieved chunks, and adjust chunking/embeddings/filters.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Interview hook:</strong> “For a safety-critical domain, I prioritized
+              <em>honest ‘I don’t know’</em> responses over confident hallucinations.”
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>F. Latency & Performance</h2>
+          <div class="card-label">Responsiveness Under Load</div>
+        </div>
+        <ul class="list">
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Latency budget:</strong><br />
+              • target: &lt; 2–3s end-to-end for typical queries<br />
+              • breakdown: embedding (&lt;100ms) + vector search (&lt;100ms) +
+              LLM generation (dominant component)
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Optimizations:</strong><br />
+              • ANN index & metadata pre-filtering<br />
+              • reduce top-k when context is dense (manuals)<br />
+              • prompt templates tuned for shorter but precise answers
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Caching:</strong> cache frequent queries & partial graphs:<br />
+              • symptom-based patterns (“compressor trip”, “high pressure alarm”)
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Throughput & scaling:</strong> stateless API workers, horizontal scaling,
+              and separate services for embedding vs generation.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- EXTRA INTERVIEW SECTIONS -->
+    <div class="grid">
+      <!-- G. EVALUATION & METRICS -->
+      <div class="card">
+        <div class="card-header">
+          <h2>G. Evaluation & Metrics</h2>
+          <div class="card-label">Measuring Impact</div>
+        </div>
+        <ul class="list">
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Task-level metrics:</strong><br />
+              • time to find relevant procedure<br />
+              • time to identify probable root cause<br />
+              • % queries resolved without manual search
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Business metrics:</strong><br />
+              • ~40% reduction in search time for engineers<br />
+              • improved MTTR & plant uptime for critical faults
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Quality evaluation:</strong><br />
+              • human rating of answer relevance, safety, completeness<br />
+              • offline eval set of real historical incidents/questions
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- H. SECURITY & ACCESS CONTROL -->
+      <div class="card">
+        <div class="card-header">
+          <h2>H. Security & Access Control</h2>
+          <div class="card-label">Enterprise-Ready</div>
+        </div>
+        <ul class="list">
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Data scope:</strong> proprietary DCS manuals, SOPs, P&IDs, alarm logs
+              kept within organization boundary (no external training leakage).
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Row-level filtering:</strong> enforce user/role-based filters at the
+              retrieval layer so only authorized docs are retrieved into context.
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div>
+              <strong>Audit logs:</strong> log query text, retrieved document IDs, and response
+              IDs for later review and compliance.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- I. INTERVIEW TALKING POINTS -->
+    <div class="card">
+      <div class="card-header">
+        <h2>I. Interview Talking Points</h2>
+        <div class="card-label">How to Tell the Story</div>
+      </div>
+      <ul class="list">
+        <li>
+          <div class="dot"></div>
+          <div>
+            <strong>Problem framing:</strong> “Engineers were spending too much time searching across
+            manuals, SOPs, and alarm logs during incidents. I built YIL-GPT, a GenAI+RAG system that
+            surfaces validated troubleshooting steps in seconds.”
+          </div>
+        </li>
+        <li>
+          <div class="dot"></div>
+          <div>
+            <strong>Design decisions:</strong> explain why you chose your chunk sizes, embedding model,
+            vector DB structure, and RAG architecture. Emphasize trade-offs (precision vs recall, latency vs quality).
+          </div>
+        </li>
+        <li>
+          <div class="dot"></div>
+          <div>
+            <strong>Safety focus:</strong> highlight hallucination control, citations, and domain
+            constraints (“never suggest unsafe overrides”).
+          </div>
+        </li>
+        <li>
+          <div class="dot"></div>
+          <div>
+            <strong>Impact:</strong> “We indexed 10k+ domain documents and reduced search time by
+            ~40% for engineers, improving MTTR and plant uptime during critical faults.”
+          </div>
+        </li>
+        <li>
+          <div class="dot"></div>
+          <div>
+            <strong>Next steps:</strong> talk about future improvements:
+            better domain-tuned embeddings, multi-turn RAG, agents that trigger checks/diagnostics automatically.
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      Use this one-pager as a quick reference before interviews to walk through your YIL-GPT GenAI & RAG design end-to-end.
+    </div>
+
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Generative AI Sheet</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+      :root {
+        --bg-primary: #194ce5;
+        --bg-secondary: #185be2;
+        --bg-card: linear-gradient(
+          135deg,
+          rgba(15, 22, 36, 0.95),
+          rgba(11, 18, 32, 0.98)
+        );
+        --text-primary: #e8eef7;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --accent-blue: #60a5fa;
+        --accent-purple: #a78bfa;
+        --accent-cyan: #22d3ee;
+        --border: rgba(148, 163, 184, 0.08);
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #4b3f72 0%, #1b1f39 100%);
+        color: var(--text-primary);
+        padding: 24px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        background: var(--bg-card);
+        border-radius: 20px;
+        padding: 40px;
+        border: 1px solid var(--border);
+      }
+
+      h1 {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-purple)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtitle {
+        color: var(--text-secondary);
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 16px;
+        padding: 28px;
+        border: 1px solid var(--border);
+      }
+
+      .card h2 {
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .list {
+        list-style: none;
+      }
+
+      .list li {
+        display: flex;
+        gap: 14px;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.05);
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-cyan)
+        );
+        margin-top: 8px;
+      }
+
+      .list-content {
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Generative AI Cheat Sheet</h1>
+      <div class="subtitle">
+        Models, training, evaluation, safety & deployment for LLMs, diffusion
+        models, and multimodal systems
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h2>A. GenAI Foundations</h2>
+          <ul class="list">
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Generative Models</strong> — Learn distributions to
+                create text, images, audio, video.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Latent Spaces</strong> — Continuous embeddings where
+                semantic structure emerges.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Tokenization</strong> — BPE, SentencePiece, WordPiece
+                for LLM text preprocessing.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Attention Mechanisms</strong> — Query–Key–Value
+                operations enabling global context.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>B. Model Families</h2>
+          <ul class="list">
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Large Language Models (LLMs)</strong> — GPT, LLaMA,
+                Mistral, Gemma.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Diffusion Models</strong> — Stable Diffusion, Imagen,
+                DALL·E.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Vision-Language Models</strong> — CLIP, BLIP-2,
+                Flamingo, GPT-4o style multimodality.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Speech Models</strong> — Whisper (ASR), TTS diffusion
+                models.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>C. Training & Fine-tuning</h2>
+          <ul class="list">
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Pretraining</strong> — Predict missing tokens/noise
+                reconstruction on large corpora.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>SFT (Supervised Fine-Tuning)</strong> — Task-specific
+                curated instruction datasets.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>RLHF / RLAIF</strong> — Reinforcement learning from
+                human/AI feedback to align outputs.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>PEFT Methods</strong> — LoRA, QLoRA, adapters for
+                low-resource fine-tuning.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>D. Applications</h2>
+          <ul class="list">
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Text</strong> — Chatbots, summarization, translation,
+                planning, code generation.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Image</strong> — Generation, editing, inpainting, style
+                transfer.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Audio</strong> — Voice cloning, music generation, sound
+                design.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Video</strong> — Text-to-video, animation, scene
+                generation.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>E. Evaluation Metrics</h2>
+          <ul class="list">
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>LLM Metrics</strong> — Perplexity, MMLU, GSM8K,
+                TruthfulQA, BIG-bench.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Image Metrics</strong> — FID, CLIPScore, IS, aesthetic
+                score.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Video Metrics</strong> — FVD, temporal consistency.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Safety Metrics</strong> — Toxicity, bias, hallucination
+                rate, jailbreak susceptibility.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>F. Safety, Ethics & Deployment</h2>
+          <ul class="list">
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Hallucination Reduction</strong> — Retrieval
+                augmentation, constraints, tool use.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Bias & Fairness</strong> — Dataset auditing, demographic
+                testing.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Responsible Use</strong> — Consent, copyright, synthetic
+                data labeling.
+              </div>
+            </li>
+            <li>
+              <div class="dot"></div>
+              <div class="list-content">
+                <strong>Production Deployment</strong> — Guardrails, monitoring,
+                eval pipelines, versioning.
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

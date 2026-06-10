@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LLM Cheat Sheet — Large Language Models</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-primary: #194ce5;
+            --bg-secondary: #185be2;
+            --bg-card: linear-gradient(135deg, rgba(15, 22, 36, 0.95), rgba(11, 18, 32, 0.98));
+            --text-primary: #e8eef7;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #60a5fa;
+            --accent-purple: #a78bfa;
+            --accent-cyan: #22d3ee;
+            --border: rgba(148, 163, 184, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #4B3F72, #1B1F39);
+            color: var(--text-primary);
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid var(--border);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .list {
+            list-style: none;
+        }
+
+        .list li {
+            display: flex;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.05);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            margin-top: 8px;
+        }
+
+        .list-content {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>LLM Cheat Sheet</h1>
+        <div class="subtitle">Architecture • Training • Scaling • Prompting • Safety • Evaluation</div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>A. LLM Architecture</h2>
+                <ul class="list">
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Transformer Decoder</strong> — Causal self-attention + MLP
+                            blocks.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Attention</strong> — QKV projections, softmax weighting,
+                            multi-head attention.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Positional Encoding</strong> — Sinusoidal, learned, ALiBi,
+                            RoPE.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Normalization</strong> — LayerNorm, RMSNorm (common in modern
+                            LLMs).</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>KV Caching</strong> — Stores past keys/values for fast
+                            autoregressive decoding.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>B. Tokenization & Embeddings</h2>
+                <ul class="list">
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>BPE / SentencePiece</strong> — Subword tokenization for
+                            open-vocabulary modeling.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Embedding Matrices</strong> — Token-to-vector mapping; tied
+                            embeddings common.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Context Window</strong> — Defines max input length; extended
+                            using attention tricks.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>C. Training Pipeline</h2>
+                <ul class="list">
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Pretraining Objective</strong> — Next-token prediction (causal
+                            LM loss).</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Data Mix</strong> — Web text, books, code, conversations,
+                            diverse corpora.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>SFT</strong> — Instruction tuning on curated task datasets.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>RLHF / RLAIF</strong> — Reward modeling + PPO/Direct
+                            Preference Optimization.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>PEFT</strong> — QLoRA, LoRA, IA3 adapters for efficient
+                            fine‑tuning.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>D. Prompt Engineering</h2>
+                <ul class="list">
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Zero‑shot</strong> — Provide instruction only.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Few‑shot</strong> — Give examples for improved pattern
+                            matching.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Chain‑of‑Thought</strong> — Encourage reasoning with
+                            step-by-step thinking.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Retrieval‑Augmented</strong> — Provide external facts to
+                            reduce hallucinations.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Tool Use / Function Calling</strong> — Allow model to delegate
+                            tasks.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>E. Scaling Laws</h2>
+                <ul class="list">
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Chinchilla Scaling</strong> — Balanced compute/data ratio
+                            improves efficiency.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Model Size vs Quality</strong> — More parameters → diminishing
+                            returns.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Inference Scaling</strong> — Longer context & batch decoding
+                            tradeoffs.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>F. Safety, Bias & Alignment</h2>
+                <ul class="list">
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Hallucinations</strong> — Use retrieval, constraints,
+                            verifiers.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Bias & Fairness</strong> — Evaluate demographic disparities.
+                        </div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Adversarial Robustness</strong> — Jailbreak resistance,
+                            refusal behavior.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>Privacy</strong> — Guard against memorization & leakage.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>G. Evaluation Metrics</h2>
+                <ul class="list">
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>MMLU</strong> — Academic knowledge benchmark.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>GSM8K / MATH</strong> — Math & reasoning ability.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>TruthfulQA</strong> — Measures hallucination & misinformation
+                            generation.</div>
+                    </li>
+                    <li>
+                        <div class="dot"></div>
+                        <div class="list-content"><strong>HELM / BIG-bench</strong> — Holistic evaluation across tasks.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
